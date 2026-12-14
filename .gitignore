@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+farmers.db
+.env
+ginger_dataset/

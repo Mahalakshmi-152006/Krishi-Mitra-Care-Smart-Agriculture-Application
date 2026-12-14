@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Krishi Mitra Care | Smart Agriculture</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<header class="navbar">
+
+    <div class="logo">🌱 Krishi Mitra Care</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="{{ url_for('chatbot') }}">AI Chatbot</a>
+        <a href="#about">About Us</a>
+    </nav>
+
+    <div class="auth-buttons">
+
+        {% if session.get('farmer_id') %}
+
+            <span class="farmer-welcome">
+                Welcome, {{ farmer_name }}!
+            </span>
+
+            <a href="{{ url_for('logout') }}"
+               class="register-btn">Logout</a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}"
+               class="login-btn">Login</a>
+
+            <a href="{{ url_for('register') }}"
+               class="register-btn">Register</a>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tag">
+            SMART AGRICULTURE WITH ARTIFICIAL INTELLIGENCE
+        </span>
+
+        <h1>
+            Welcome to <span>Krishi Mitra Care</span> 🌱
+        </h1>
+
+        <h3>Your Smart Farming Companion</h3>
+
+        <p>
+            Empowering farmers with Artificial Intelligence.
+            Get smart agricultural guidance, discover suitable crops,
+            identify plant diseases and improve farming practices
+            with modern technology.
+        </p>
+
+        <div class="hero-buttons">
+
+            {% if session.get('farmer_id') %}
+
+                <a href="#services" class="primary-btn">
+                    Explore Services →
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('register') }}"
+                   class="primary-btn">
+                    Get Started →
+                </a>
+
+                <a href="{{ url_for('login') }}"
+                   class="secondary-btn">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+
+<section class="features-section" id="services">
+
+    <div class="section-heading">
+
+        <span>OUR SERVICES</span>
+
+        <h2>Smart Farming Solutions</h2>
+
+        <p>Everything farmers need in one place.</p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+
+        <!-- AI CHATBOT -->
+
+        <div class="feature-card" id="chatbot">
+
+            <div class="feature-icon">🤖</div>
+
+            <h3>AI Agriculture Chatbot</h3>
+
+            <p>
+                Ask questions about farming, crops,
+                fertilizers, pests and agricultural problems.
+            </p>
+
+            <a href="{{ url_for('chatbot') }}">
+                Open Chatbot →
+            </a>
+
+        </div>
+
+
+        <!-- CROP RECOMMENDATION -->
+
+        <div class="feature-card" id="crop">
+
+            <div class="feature-icon">🌾</div>
+
+            <h3>Crop Recommendation</h3>
+
+            <p>
+                Discover suitable crops based on soil nutrients,
+                rainfall, temperature and environmental conditions.
+            </p>
+
+            <a href="#crop-details">
+                Explore →
+            </a>
+
+        </div>
+
+
+        <!-- GINGER DISEASE DETECTION -->
+
+        <div class="feature-card" id="disease">
+
+            <div class="feature-icon">🌿</div>
+
+            <h3>Ginger Plant Disease Detection</h3>
+
+            <p>
+                Upload ginger plant or leaf images
+                to prepare them for AI disease detection.
+            </p>
+
+            <a href="{{ url_for('ginger_detection') }}">
+                Detect Ginger Disease →
+            </a>
+
+        </div>
+
+
+        <!-- SOIL GUIDANCE -->
+
+        <div class="feature-card" id="soil">
+
+            <div class="feature-icon">🌱</div>
+
+            <h3>Soil & Fertilizer Guidance</h3>
+
+            <p>
+                Understand soil health, fertilizers
+                and nutrient management.
+            </p>
+
+            <a href="#soil-details">
+                Learn More →
+            </a>
+
+        </div>
+
+
+        <!-- WEATHER -->
+
+        <div class="feature-card" id="weather">
+
+            <div class="feature-icon">🌤️</div>
+
+            <h3>Weather Guidance</h3>
+
+            <p>
+                Get weather-related information
+                to plan agricultural activities.
+            </p>
+
+            <a href="#weather-details">
+                Explore →
+            </a>
+
+        </div>
+
+
+        <!-- VOICE ASSISTANCE -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🎙️</div>
+
+            <h3>Voice & Language Assistance</h3>
+
+            <p>
+                Use voice-based assistance to ask
+                farming-related questions.
+            </p>
+
+            <a href="{{ url_for('chatbot') }}">
+                Try Voice Assistance →
+            </a>
+
+        </div>
+
+
+        <!-- SUSTAINABLE FARMING -->
+
+        <div class="feature-card" id="sustainable">
+
+            <div class="feature-icon">🌍</div>
+
+            <h3>Sustainable Farming</h3>
+
+            <p>
+                Discover organic farming, water conservation
+                and eco-friendly agricultural practices.
+            </p>
+
+            <a href="#about">
+                Learn More →
+            </a>
+
+        </div>
+
+
+        <!-- FARMER ASSISTANCE -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">👨‍🌾</div>
+
+            <h3>Farmer Assistance</h3>
+
+            <p>
+                Get useful agricultural information
+                and guidance for better farming decisions.
+            </p>
+
+            <a href="{{ url_for('chatbot') }}">
+                Get Assistance →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CROP INFORMATION -->
+
+<section class="info-section" id="crop-details">
+
+    <h2>🌾 Crop Recommendation</h2>
+
+    <p>
+        Crop selection depends on soil type, nutrients,
+        rainfall, temperature and climate.
+        Perform proper soil testing before selecting crops.
+    </p>
+
+</section>
+
+
+<!-- GINGER DISEASE INFORMATION -->
+
+<section class="info-section" id="disease-details">
+
+    <h2>🌿 Ginger Plant Disease Detection</h2>
+
+    <p>
+        Upload ginger plant images to prepare them
+        for disease analysis. Actual AI predictions
+        will be available after connecting a trained model.
+    </p>
+
+    <a href="{{ url_for('ginger_detection') }}"
+       class="primary-btn">
+        Open Ginger Disease Detection →
+    </a>
+
+</section>
+
+
+<!-- SOIL INFORMATION -->
+
+<section class="info-section" id="soil-details">
+
+    <h2>🌱 Soil and Fertilizer Guidance</h2>
+
+    <p>
+        Maintain healthy soil using organic manure,
+        compost, crop rotation and appropriate nutrients.
+    </p>
+
+</section>
+
+
+<!-- WEATHER INFORMATION -->
+
+<section class="info-section" id="weather-details">
+
+    <h2>🌤️ Weather Guidance</h2>
+
+    <p>
+        Check local weather forecasts before irrigation,
+        fertilizer application and harvesting.
+    </p>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="about-content">
+
+        <span>ABOUT OUR PROJECT</span>
+
+        <h2>Technology for Better Farming</h2>
+
+        <p>
+            Krishi Mitra Care is an Integrated AI Chatbot
+            for Sustainable Smart Agriculture.
+
+            It aims to support farmers through intelligent
+            farming assistance, crop recommendations,
+            ginger plant disease identification and
+            agricultural guidance.
+        </p>
+
+    </div>
+
+
+    <div class="about-points">
+
+        <div>✓ AI-powered farming assistance</div>
+
+        <div>✓ Smart crop recommendations</div>
+
+        <div>✓ Ginger plant disease detection</div>
+
+        <div>✓ Voice-based farmer assistance</div>
+
+        <div>✓ Sustainable farming guidance</div>
+
+    </div>
+
+</section>
+
+
+<!-- BOTTOM BANNER -->
+
+<section class="bottom-banner">
+
+    <h2>Let's Make Farming Smarter 🌱</h2>
+
+    <p>
+        Start your smart agriculture journey with
+        Krishi Mitra Care.
+    </p>
+
+    {% if session.get('farmer_id') %}
+
+        <a href="{{ url_for('chatbot') }}"
+           class="primary-btn">
+            Ask Agriculture AI →
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('register') }}"
+           class="primary-btn">
+            Join Us Today →
+        </a>
+
+    {% endif %}
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>🌱 Krishi Mitra Care</h3>
+
+    <p>Your Smart Farming Companion</p>
+
+    <p>
+        Integrated AI Chatbot for Sustainable Smart Agriculture
+    </p>
+
+    <p>
+        © 2026 Krishi Mitra Care. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>
