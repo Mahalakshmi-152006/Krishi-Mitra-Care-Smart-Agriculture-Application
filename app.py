@@ -13,7 +13,12 @@ import numpy as np
 import os
 
 app = Flask(__name__)
-app.secret_key = "krishi_mitra_care_change_this_secret"
+
+# Use an environment variable for the secret key on Render
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "krishi_mitra_care_change_this_secret"
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE = BASE_DIR / "farmers.db"
@@ -25,6 +30,7 @@ UPLOAD_FOLDER = BASE_DIR / "static" / "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png"}
+
 
 # ---------------- LOAD GINGER MODEL ----------------
 
@@ -71,6 +77,12 @@ def init_db():
 
     conn.commit()
     conn.close()
+
+
+# IMPORTANT:
+# Create the database table when the application starts.
+# This also runs when Render starts the app using Gunicorn.
+init_db()
 
 
 # ---------------- LOGIN PROTECTION ----------------
@@ -200,12 +212,12 @@ def ginger_detection():
                         image_array = tf.keras.utils.img_to_array(image)
                         image_array = np.expand_dims(image_array, axis=0)
 
-                        # Keep pixel values consistent with training.
                         result = model.predict(image_array, verbose=0)
 
                         predicted_index = int(np.argmax(result[0]))
 
                         prediction = class_names[predicted_index]
+
                         confidence = round(
                             float(result[0][predicted_index]) * 100, 2
                         )
@@ -283,11 +295,12 @@ def login():
 
         conn = get_db()
 
-        farmer = conn.execute("""
-            SELECT * FROM farmers WHERE email = ?
-        """, (email,)).fetchone()
-
-        conn.close()
+        try:
+            farmer = conn.execute("""
+                SELECT * FROM farmers WHERE email = ?
+            """, (email,)).fetchone()
+        finally:
+            conn.close()
 
         if farmer and check_password_hash(farmer["password"], password):
 
@@ -334,5 +347,4 @@ def chat():
 # ---------------- RUN APPLICATION ----------------
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True, port=5000)
